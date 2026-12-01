@@ -1,29 +1,29 @@
 // REQUIREMENTS FIRST
-var exphbs	= require('express-handlebars');
-var express = require('express');
-var http = require('http');
-var giphy = require('giphy-api')();
+var exphbs = require('express-handlebars')
+var express = require('express')
+var http = require('http')
+var giphy = require('giphy-api')()
 
 // MISC DECLARATIONS SECOND
-var app = express();
+var app = express()
 
 // APP.MISC THINGS
-app.engine('handlebars', exphbs({defaultLayout: 'main'}));
-app.set('view engine', 'handlebars');
-app.use(express.static('public'));
+app.engine('handlebars', exphbs({defaultLayout: 'main'}))
+app.set('view engine', 'handlebars')
+app.use(express.static('public'))
 
 // APP.GET THINGS
 
 // REFACTORED CODE
 app.get('/', function (req, res) {
-	var queryString = "funny cat";
-	if (req.query.term != "" && req.query.term != undefined && req.query.term != null) {
-		queryString = req.query.term.toString();
-	};
+	var queryString = 'funny cat'
+	if (req.query.term != '' && req.query.term != undefined && req.query.term != null) {
+		queryString = req.query.term.toString()
+	}
 	giphy.search(queryString, function (err, response) {
 		res.render('home', {gifs: response.data})
-	});
-});
+	})
+})
 
 /* ORIGINAL CODE
 app.get('/', function (req, res) {
@@ -63,22 +63,22 @@ app.get('/', function (req, res) {
 */
 
 // this allows heroku to determine the port
-const port = process.env.PORT || 3000;
+const port = process.env.PORT || 3000
 
 app.listen(port, function () {
-	console.log(`Example app listening on port 3000!\nhttp://localhost:${port}/`);
-});
+	console.log(`Example app listening on port 3000!\nhttp://localhost:${port}/`)
+})
 
 app.get('/hello-world', function (req, res) {
-	res.send('Hello World!');
-});
+	res.send('Hello World!')
+})
 
 app.get('/hello-gif', function (req, res) {
 	var gifUrl = 'http://media2.giphy.com/media/gYBVM1igrlzH2/giphy.gif'
 	res.render('hello-gif', {gifUrl: gifUrl})
-});
+})
 
 app.get('/greetings/:name', function (req, res) {
-	var name = req.params.name;
-	res.render('greetings', {name: name});
-});
+	var name = req.params.name
+	res.render('greetings', {name: name})
+})
