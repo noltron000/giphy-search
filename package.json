@@ -23,7 +23,7 @@
 	"main": "source/app.mjs",
 	"files": [],
 	"scripts": {
-		"start": "node source/app.mjs",
+		"start": "node --env-file-if-exists=.env source/app.mjs",
 		"test": "echo \"Error: no test specified\" && exit 1"
 	},
 	"dependencies": {

@@ -1,12 +1,15 @@
 // REQUIREMENTS FIRST
 import {engine as exphbs} from 'express-handlebars'
 import express from 'express'
-import http from 'node:http'
 import {fileURLToPath} from 'node:url'
 import giphyApi from 'giphy-api'
 
 // MISC DECLARATIONS
-var giphy = giphyApi()
+if (!process.env.GIPHY_API_KEY) {
+	throw new Error('Set GIPHY_API_KEY in .env or the server environment')
+}
+
+var giphy = giphyApi({apiKey: process.env.GIPHY_API_KEY, https: true})
 var app = express()
 var viewsPath = fileURLToPath(new URL('./views', import.meta.url))
 var publicPath = fileURLToPath(new URL('./public', import.meta.url))
