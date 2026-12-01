@@ -2,19 +2,20 @@
 import {engine as exphbs} from 'express-handlebars'
 import express from 'express'
 import http from 'node:http'
+import {fileURLToPath} from 'node:url'
 import giphyApi from 'giphy-api'
 
+// MISC DECLARATIONS
 var giphy = giphyApi()
-
-// MISC DECLARATIONS SECOND
 var app = express()
+var viewsPath = fileURLToPath(new URL('./views', import.meta.url))
+var publicPath = fileURLToPath(new URL('./public', import.meta.url))
 
 // APP.MISC THINGS
 app.engine('handlebars', exphbs({defaultLayout: 'main'}))
 app.set('view engine', 'handlebars')
-app.use(express.static('public'))
-
-// APP.GET THINGS
+app.set('views', viewsPath)
+app.use(express.static(publicPath))
 
 // REFACTORED CODE
 app.get('/', function (req, res) {
