@@ -1,8 +1,10 @@
 // REQUIREMENTS FIRST
-var exphbs = require('express-handlebars')
-var express = require('express')
-var http = require('http')
-var giphy = require('giphy-api')()
+import {engine as exphbs} from 'express-handlebars'
+import express from 'express'
+import http from 'node:http'
+import giphyApi from 'giphy-api'
+
+var giphy = giphyApi()
 
 // MISC DECLARATIONS SECOND
 var app = express()

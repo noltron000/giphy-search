@@ -19,11 +19,11 @@
 		"email": "noltron000@gmail.com",
 		"url": "https://nebuloid.dev/"
 	},
-	"type": "commonjs",
-	"main": "source/app.js",
+	"type": "module",
+	"main": "source/app.mjs",
 	"files": [],
 	"scripts": {
-		"start": "node source/app.js",
+		"start": "node source/app.mjs",
 		"test": "echo \"Error: no test specified\" && exit 1"
 	},
 	"dependencies": {
