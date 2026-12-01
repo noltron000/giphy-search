@@ -12,8 +12,8 @@ var viewsPath = fileURLToPath(new URL('./views', import.meta.url))
 var publicPath = fileURLToPath(new URL('./public', import.meta.url))
 
 // APP.MISC THINGS
-app.engine('handlebars', exphbs({defaultLayout: 'main'}))
-app.set('view engine', 'handlebars')
+app.engine('hbs', exphbs({defaultLayout: 'main', extname: '.hbs'}))
+app.set('view engine', 'hbs')
 app.set('views', viewsPath)
 app.use(express.static(publicPath))
 
