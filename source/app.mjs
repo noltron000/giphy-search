@@ -58,5 +58,5 @@ app.use('/giphy-search-engine', router)
 
 // Start server
 app.listen(PORT, () => {
-	console.log(`Example app listening on port 3000!\nhttp://localhost:${PORT}/`)
+	console.log(`Example app listening on port ${PORT}!\nhttp://localhost:${PORT}/`)
 })
