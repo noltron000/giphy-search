@@ -1,0 +1,13 @@
+services:
+  - type: web
+    name: giphy-search-engine
+    runtime: node
+    branch: main
+    region: oregon
+    plan: free
+    buildCommand: yarn install --frozen-lockfile
+    startCommand: yarn start
+    healthCheckPath: /hello-world
+    envVars:
+      - key: GIPHY_API_KEY
+        sync: false
